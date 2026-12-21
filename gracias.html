@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Gracias por tu compra! · Gestiko</title><meta name="robots" content="noindex">
+<link rel="icon" href="img/icono.png"><link rel="stylesheet" href="estilos.css"><script src="config.js"></script></head>
+<body style="background:#F1F5F9">
+<header><div class="wrap"><a href="index.html"><img src="img/logo-blanco.png" alt="Gestiko"></a><a class="wsp" data-wsp="Hola, acabo de comprar Gestiko Cotiza" href="#">WhatsApp</a></div></header>
+
+<!-- Pago rechazado -->
+<div class="caja" id="v-fallo" hidden>
+  <h1>No se pudo completar el pago</h1>
+  <p style="margin-top:12px">No se hizo ningún cobro. Puedes intentarlo de nuevo con otro medio de pago, o escribirnos y te ayudamos.</p>
+  <p style="margin-top:24px"><a class="btn" href="index.html#planes">Volver a intentar</a> &nbsp; <a class="btn sec" data-wsp="Hola, tuve un problema al pagar Gestiko Cotiza" href="#">Escribir por WhatsApp</a></p>
+</div>
+
+<!-- Pago pendiente -->
+<div class="caja" id="v-pendiente" hidden>
+  <h1>Tu pago está en proceso ⏳</h1>
+  <p style="margin-top:12px">Mercado Pago todavía no lo confirma (pasa con algunos pagos en efectivo o transferencia). Apenas se apruebe te escribimos con tu descarga.</p>
+  <p style="margin-top:24px"><a class="btn sec" data-wsp="Hola, mi pago de Gestiko Cotiza quedó pendiente" href="#">Avisar por WhatsApp</a></p>
+</div>
+
+<!-- Pago aprobado -->
+<div id="v-ok" hidden>
+  <div class="caja">
+    <h1 class="ok">¡Gracias por tu compra! 🎉</h1>
+    <p style="margin-top:10px" id="txt-plan"></p>
+
+    <div id="b-descarga">
+      <h2>1. Descarga tu cotizador</h2>
+      <p>En la carpeta está <b>Gestiko Cotiza.html</b> y los videos de instalación y uso.</p>
+      <p style="margin-top:16px"><a class="btn" id="btn-descarga" href="#" target="_blank">Descargar Gestiko Cotiza</a></p>
+      <div class="nota" id="nota-sola">Guarda el archivo en tu <b>Escritorio</b> y ábrelo con doble clic (se abre en Google Chrome o Edge). Mira el video «Cómo instalarlo»: en 10 minutos queda listo.</div>
+    </div>
+
+    <div id="b-instalacion" hidden>
+      <h2 id="t-agenda">2. Elige el día y la hora de tu instalación</h2>
+      <p>Son 30 minutos. Nos conectamos a tu computador y te lo dejamos listo mientras tú miras.</p>
+      <iframe class="agenda" id="agenda" hidden></iframe>
+      <p id="agenda-wsp" hidden style="margin-top:14px"><a class="btn" data-wsp="Hola, compré la instalación de Gestiko Cotiza y quiero agendar" href="#">Agendar por WhatsApp</a></p>
+
+      <h2>3. Antes de la cita, ten listo esto</h2>
+      <ul class="check">
+        <li>☐ El <b>logo</b> de tu empresa (una imagen en tu computador)</li>
+        <li>☐ Nombre, <b>RUT</b>, dirección, teléfono y correo de la empresa</li>
+        <li>☐ La lista de tus <b>servicios o productos con su precio</b></li>
+        <li>☐ <b>Google Chrome</b> o Edge en tu computador</li>
+      </ul>
+
+      <h2>4. Instala AnyDesk (5 minutos)</h2>
+      <p>AnyDesk es un programa gratis que nos deja ver tu pantalla para ayudarte. Solo funciona cuando tú lo abres y aceptas.</p>
+      <ol class="guia">
+        <li>Entra a <a href="https://anydesk.com/es/downloads" target="_blank"><b>anydesk.com/es/downloads</b></a> y presiona <b>«Descargar ahora»</b>.</li>
+        <li>Abre el archivo que se descargó (<b>AnyDesk.exe</b>, abajo o en la carpeta Descargas). No hay que instalar nada: se abre directo.</li>
+        <li>Arriba a la izquierda verás <b>«Su dirección»</b>, un número de 9 o 10 dígitos.</li>
+        <li>A la hora de la cita, <b>mándanos ese número por WhatsApp</b>.</li>
+        <li>Cuando aparezca una ventana pidiendo permiso, presiona <b>«Aceptar»</b>. ¡Listo! Tú ves todo lo que hacemos.</li>
+      </ol>
+      <div class="nota">🔒 Al terminar, cierra AnyDesk y nadie más podrá entrar. Nunca te pediremos claves del banco ni contraseñas.</div>
+      <p style="margin-top:22px"><a class="btn sec" data-wsp="Hola, tengo una duda con la instalación de Gestiko Cotiza" href="#">¿Dudas? Escríbenos por WhatsApp</a></p>
+    </div>
+  </div>
+</div>
+
+<footer>Gestiko · Calama, Chile · WhatsApp +56 9 3890 0092 · @gestikochile</footer>
+<script src="comun.js"></script>
+<script>
+(function(){
+  var G = window.GESTIKO, q = new URLSearchParams(location.search);
+  var plan = q.get("plan") || "basico";
+  var st = q.get("status") || q.get("collection_status") || "approved";
+  if (st === "rejected" || st === "failure" || st === "null") { document.getElementById("v-fallo").hidden = false; return; }
+  if (st === "pending" || st === "in_process") { document.getElementById("v-pendiente").hidden = false; return; }
+  document.getElementById("v-ok").hidden = false;
+  var conInst = plan === "instalado" || plan === "instalacion";
+  document.getElementById("txt-plan").textContent = {
+    basico: "Compraste Gestiko Cotiza con videos. Aquí está tu descarga.",
+    instalado: "Compraste Gestiko Cotiza con instalación. Descárgalo y agenda tu hora.",
+    instalacion: "Compraste la instalación remota. Agenda tu hora y prepara estos pasos."
+  }[plan] || "";
+  var d = document.getElementById("btn-descarga");
+  if (G.descarga) d.href = G.descarga; else { d.href = gkWsp("Hola, compré Gestiko Cotiza y necesito mi descarga"); d.textContent = "Pedir mi descarga por WhatsApp"; }
+  if (plan === "instalacion") { document.getElementById("b-descarga").hidden = true; document.getElementById("t-agenda").textContent = "1. Elige el día y la hora de tu instalación"; }
+  if (conInst) {
+    document.getElementById("nota-sola").hidden = true;
+    document.getElementById("b-instalacion").hidden = false;
+    if (G.agenda) { var f = document.getElementById("agenda"); f.src = G.agenda; f.hidden = false; }
+    else document.getElementById("agenda-wsp").hidden = false;
+  }
+})();
+</script>
+</body></html>
