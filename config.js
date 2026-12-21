@@ -7,7 +7,7 @@ window.GESTIKO = {
     instalacion: "https://www.mercadopago.cl/checkout/v1/redirect?pref_id=159838231-043a74bc-4268-479e-8d12-abe969777af5"    // $30.000 solo instalación (ya lo compró)
   },
   descarga: "https://drive.google.com/drive/folders/1IYblDOEcOBuyxw9phlvSRaMOzwDbS8xx?usp=sharing",        // link de la carpeta de Google Drive con el cotizador y los videos
-  agenda:   "",        // link de la página de citas de Google Calendar
+  agenda:   "https://calendar.app.google/H11T76QfYT9jtuxy8",        // link de la página de citas de Google Calendar
   whatsapp: "56938900092",
   instagram: "gestikochile"
 };
